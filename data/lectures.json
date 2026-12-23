@@ -1,0 +1,1972 @@
+[
+ {
+  "lec": 1,
+  "section": 1,
+  "sectionTitle": "Quantum Foundations",
+  "title": "Quantum Computing: The Big Idea",
+  "sub": "What makes quantum different, and where it may help in AI and finance.",
+  "key": "CH01_quantum-computing-the-big-idea",
+  "duration": "9:06",
+  "description": "Bits versus qubits, the four ideas that make quantum different (superposition, entanglement, interference, measurement), where quantum may help in AI and finance, and a first qubit simulation in NumPy.",
+  "drive": {
+   "video": "1HDfQjNuX_3hWmcE1EIE1lvM8WBpqKiDI",
+   "pptx": "1UTqTIdwxdhilPaFh5dKzBAlKWLZOJU4I",
+   "folder": "1zZfKGImCgGB6PcVRB9xUspzV0XO_qVWA"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Bits and qubits",
+     "text": "A classical bit is always exactly 0 or 1. A qubit is described by two amplitudes, one for 0 and one for 1. Gates change those amplitudes, and measuring the qubit gives back one ordinary bit.",
+     "panel": "The mental model",
+     "points": [
+      "Prepare a starting state, usually |0⟩",
+      "Apply a sequence of gates: a circuit",
+      "Measure to get classical bits",
+      "Repeat many times to see the statistics"
+     ]
+    },
+    {
+     "heading": "Not simply a faster computer",
+     "text": "Quantum computers are not faster versions of your laptop. They can offer advantages for particular problems, when a suitable quantum algorithm and good enough hardware both exist.",
+     "panel": "Honest expectations",
+     "points": [
+      "Advantage depends on the problem and the algorithm",
+      "Today's hardware is small and noisy",
+      "Hybrid: classical computers still do most of the work",
+      "Always compare with a strong classical baseline"
+     ]
+    }
+   ],
+   "cardsTitle": "Four ideas that make quantum different",
+   "cards": [
+    [
+     "Superposition",
+     "A qubit can be in a combination of 0 and 1, with an amplitude for each."
+    ],
+    [
+     "Entanglement",
+     "Qubits can share correlations that can't be described one qubit at a time."
+    ],
+    [
+     "Interference",
+     "Amplitudes can add up or cancel, like waves, before we measure."
+    ],
+    [
+     "Measurement",
+     "Observing a qubit gives one classical outcome, with probabilities set by its state."
+    ]
+   ],
+   "flowTitle": "The journey in this course",
+   "flow": [
+    "Foundations: qubits and measurement",
+    "Circuits and algorithms",
+    "Hardware, noise and security",
+    "Quantum machine learning",
+    "Quantum in fintech"
+   ],
+   "flowCaption": "Each chapter: the idea in plain words, a runnable Python demo, and a lab with solutions.",
+   "example": {
+    "heading": "Where quantum may help in finance",
+    "question": "“Could quantum computing improve my bank's portfolio and risk models?”",
+    "steps": [
+     "Portfolio selection: an optimization problem for QAOA",
+     "Risk and pricing: amplitude estimation for Monte Carlo",
+     "Fraud and credit: quantum kernels for classification"
+    ],
+    "result": "All three are active research. None has proven advantage at real scale yet."
+   },
+   "pitfalls": [
+    "Thinking a qubit tries every answer at once and reads them all out",
+    "Assuming quantum is always faster or better than classical computing",
+    "Believing vendor claims without a fair classical baseline",
+    "Mixing up quantum computing with post-quantum cryptography"
+   ],
+   "best": [
+    "Learn the math basics first: vectors, matrices, probability",
+    "Start with a simulator; move to real hardware later",
+    "Pick one SDK first, such as Qiskit or PennyLane",
+    "Record qubits, depth, shots and noise in every experiment"
+   ],
+   "take": "A qubit is a pair of amplitudes. Gates change them, interference makes them add or cancel, and measurement turns them into ordinary bits.",
+   "goals": [
+    "Explain how a qubit differs from a bit",
+    "Name the four big quantum ideas",
+    "See where quantum may help, and where not",
+    "Simulate your first qubit in NumPy"
+   ]
+  }
+ },
+ {
+  "lec": 2,
+  "section": 1,
+  "sectionTitle": "Quantum Foundations",
+  "title": "Qubits, Amplitudes and Dirac Notation",
+  "sub": "Complex numbers, state vectors and the Born rule, in plain Python.",
+  "key": "CH02_qubits-amplitudes-and-dirac-notation",
+  "duration": "8:38",
+  "description": "Complex amplitudes, kets and bras, the Born rule that turns amplitudes into probabilities, normalization, and the difference between global and relative phase, all simulated in NumPy.",
+  "drive": {
+   "video": "1jHpCUobWk7QP8HjHgdOma-8JHGIq3Qkq",
+   "pptx": "1BuJx4fRXZtmEgm6uc1bH7TVddG6J5kyo",
+   "folder": "1F3c1Vlo22Aw1wzX4IfqWFcebCFAk33Xo"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Amplitudes are complex numbers",
+     "text": "Each amplitude is a complex number a + bi. It has a size and a direction, called its phase. The probability of an outcome is the size squared: |α|². That's the Born rule.",
+     "panel": "Complex numbers in Python",
+     "points": [
+      "1j is the imaginary unit i, so 0.6 + 0.8j is valid",
+      "abs(z) gives the size, also called the magnitude",
+      "Probability = abs(amplitude) ** 2",
+      "A negative or complex sign changes the phase, not the size"
+     ]
+    },
+    {
+     "heading": "Dirac notation: kets and bras",
+     "text": "A ket |ψ⟩ is a column vector of amplitudes. |0⟩ = [1, 0] and |1⟩ = [0, 1]. So |ψ⟩ = α|0⟩ + β|1⟩ is just the vector [α, β]. The bra ⟨ψ| is its conjugate, laid flat.",
+     "panel": "Read it like code",
+     "points": [
+      "|ψ⟩: the state vector, a NumPy array",
+      "⟨φ|ψ⟩: an inner product, one complex number",
+      "⟨0|ψ⟩ = α picks out the amplitude of 0",
+      "Valid state: ⟨ψ|ψ⟩ = 1, so probabilities sum to 1"
+     ]
+    }
+   ],
+   "cardsTitle": "The vocabulary you'll use every day",
+   "cards": [
+    [
+     "Amplitude",
+     "A complex number for each basis state. Not a probability by itself."
+    ],
+    [
+     "Born rule",
+     "The probability of an outcome is its amplitude's size, squared: |α|²."
+    ],
+    [
+     "Normalization",
+     "All probabilities must add to 1. Divide a vector by its length to fix it."
+    ],
+    [
+     "Phase",
+     "The direction of an amplitude. Global phase is invisible; relative phase shapes interference."
+    ]
+   ],
+   "flowTitle": "From amplitudes to counts",
+   "flow": [
+    "Write amplitudes α and β",
+    "Normalize so |α|² + |β|² = 1",
+    "Born rule gives probabilities",
+    "Measure many shots",
+    "Counts approach the probabilities"
+   ],
+   "flowCaption": "Simulators compute the exact amplitudes. Real hardware only ever gives you the counts.",
+   "example": {
+    "heading": "Why is there an i in my state?",
+    "question": "“My simulator prints 0.707i for a 50/50 qubit. Is something broken?”",
+    "steps": [
+     "Size of 0.707i is 0.707, so probability = 0.5",
+     "The i is a relative phase between 0 and 1",
+     "It changes what happens after the next gate"
+    ],
+    "result": "Nothing is broken. Same counts today, but a different state with different behavior."
+   },
+   "pitfalls": [
+    "Treating an amplitude as a probability: always square its size",
+    "Forgetting to conjugate when you build a bra or an inner product",
+    "Using an unnormalized vector, so probabilities don't add to 1",
+    "Ignoring phase because today's probabilities look the same"
+   ],
+   "best": [
+    "Use dtype=complex for every state vector",
+    "Check that probabilities sum to 1 after each step",
+    "Read ⟨φ|ψ⟩ as overlap: how alike two states are",
+    "Compare states with |⟨φ|ψ⟩|², which ignores global phase"
+   ],
+   "take": "Amplitudes are complex. Their size squared gives probabilities. Global phase never matters; relative phase decides interference.",
+   "goals": [
+    "Read kets, bras and amplitudes",
+    "Apply the Born rule to get probabilities",
+    "Normalize any state vector",
+    "Tell global phase from relative phase"
+   ]
+  }
+ },
+ {
+  "lec": 3,
+  "section": 1,
+  "sectionTitle": "Quantum Foundations",
+  "title": "Superposition, Phase and the Bloch Sphere",
+  "sub": "Plus and minus states, interference, and a picture of every qubit.",
+  "key": "CH03_superposition-phase-and-the-bloch-sphere",
+  "duration": "8:17",
+  "description": "What superposition really is, the plus, minus and plus-i states, how two angles place every qubit on the Bloch sphere, and how phase controls interference, with a NumPy state explorer.",
+  "drive": {
+   "video": "1tU9bturYIU2BHdhD1qlUFwF_55Wif9g-",
+   "pptx": "1zTjgBNeJ5Sn2UOu-PgPmDUBx-l1vGBoe",
+   "folder": "1fW-aRk0Ws-Ispn9EWYXaIZZskZ3QnUQK"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Superposition is not just not knowing",
+     "text": "H|0⟩ = (|0⟩ + |1⟩)/√2 is the plus state |+⟩. H|1⟩ = (|0⟩ − |1⟩)/√2 is the minus state |−⟩. Both give 0 or 1 with probability ½, yet they are different states.",
+     "panel": "Quantum versus a coin",
+     "points": [
+      "A hidden coin is 0 or 1; we just don't know which",
+      "A superposition has amplitudes that can interfere",
+      "|+⟩ and |−⟩ look the same when measured right away",
+      "A second H sends |+⟩ to |0⟩, |−⟩ to |1⟩"
+     ]
+    },
+    {
+     "heading": "The Bloch sphere",
+     "text": "Any single-qubit state can be written cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩. The angle θ runs from the north pole |0⟩ to the south pole |1⟩; φ is the phase, the angle around the equator.",
+     "panel": "Reading the sphere",
+     "points": [
+      "North pole: |0⟩. South pole: |1⟩",
+      "Equator: all 50/50 states, told apart by phase φ",
+      "x, y, z: the point's three coordinates",
+      "Single-qubit gates are rotations of the sphere"
+     ]
+    }
+   ],
+   "cardsTitle": "Five landmarks on the sphere",
+   "cards": [
+    [
+     "|0⟩ and |1⟩",
+     "North and south poles: z = +1 and z = −1. Measuring gives a certain result."
+    ],
+    [
+     "|+⟩",
+     "Front of the equator, x = +1. Made by H on |0⟩."
+    ],
+    [
+     "|−⟩",
+     "Back of the equator, x = −1. Made by H on |1⟩, or by Z on |+⟩."
+    ],
+    [
+     "|+i⟩",
+     "Side of the equator, y = +1. Relative phase i between 0 and 1."
+    ]
+   ],
+   "flowTitle": "An interference experiment",
+   "flow": [
+    "Start in |0⟩",
+    "H: move to the equator",
+    "Phase φ: turn around the equator",
+    "H again: mix the paths",
+    "Measure: P(0) = cos²(φ/2)"
+   ],
+   "flowCaption": "This H, phase, H pattern sits inside phase estimation, Shor's algorithm and many QML circuits.",
+   "example": {
+    "heading": "Where this shows up in QML",
+    "question": "“QML papers turn features into rotation angles. What does that mean?”",
+    "steps": [
+     "A feature, such as a scaled price move, sets θ",
+     "A second feature can set the phase φ",
+     "Later gates make those encoded points interfere"
+    ],
+    "result": "Each data point becomes a point on the sphere. Chapter 14 builds this into data encoding."
+   },
+   "pitfalls": [
+    "Treating a superposition as a coin that already has a hidden value",
+    "Thinking θ on the sphere is the same angle as in the amplitudes: it is doubled",
+    "Expecting the Bloch sphere to show several entangled qubits",
+    "Reading equator states as identical because each one gives 50/50"
+   ],
+   "best": [
+    "Sketch the Bloch point after each gate when you debug a 1-qubit circuit",
+    "Remember the landmarks: |0⟩, |1⟩, |+⟩, |−⟩, |+i⟩",
+    "Think of single-qubit gates as rotations: X, Y, Z are half turns",
+    "Check a phase by applying H and measuring, not by measuring directly"
+   ],
+   "take": "Every qubit is a point on a sphere. Gates rotate it, measurement reads its height, and phase, the angle around, decides interference.",
+   "goals": [
+    "Tell superposition from uncertainty",
+    "Place a qubit on the Bloch sphere",
+    "See how gates turn the Bloch point",
+    "Use phase to steer interference"
+   ]
+  }
+ },
+ {
+  "lec": 4,
+  "section": 1,
+  "sectionTitle": "Quantum Foundations",
+  "title": "Measurement, Shots and Uncertainty",
+  "sub": "Why one run is one sample, and how many shots you need.",
+  "key": "CH04_measurement-shots-and-uncertainty",
+  "duration": "9:06",
+  "description": "What measurement does to a qubit, why every quantum result is an estimate from repeated shots, how statistical error shrinks with one over the square root of the shots, and how to budget shots for a real experiment.",
+  "drive": {
+   "video": "1PqKWNhaqg1Bm78ZNAUM9yFDnGBk98Gbk",
+   "pptx": "1dCBUzF2pHRP7L3yirHr7PVJG_Wle9hhi",
+   "folder": "1gJuvicOAhkm-m2zXO5ZrGdGTqSCDqNfW"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "One shot, one bit",
+     "text": "Measuring a qubit gives 0 or 1, chosen with the Born-rule probabilities. Afterwards the qubit is in the state you saw: it collapses. To learn the probabilities, you rerun the whole circuit many times. Each run is a shot.",
+     "panel": "What measurement does",
+     "points": [
+      "Returns one classical bit per qubit per shot",
+      "Collapses the state: measuring again gives the same bit",
+      "Default basis is Z (|0⟩ or |1⟩); apply H first to read X",
+      "Amplitudes are never read out directly"
+     ]
+    },
+    {
+     "heading": "Shots and statistical error",
+     "text": "With N shots, a measured probability p has a standard error of √(p(1 − p)/N). Error falls like 1/√N: to halve it you need four times the shots, and ten times better needs a hundred times more.",
+     "panel": "Rules of thumb",
+     "points": [
+      "Standard error = √(p(1 − p) / N)",
+      "95% interval: about p ± 2 standard errors",
+      "⟨Z⟩ = P(0) − P(1), the value VQE and QML use",
+      "Error on ⟨Z⟩ is twice the error on P(1)"
+     ]
+    }
+   ],
+   "cardsTitle": "What a quantum job gives you back",
+   "cards": [
+    [
+     "Counts",
+     "How many times each bitstring came out, for example {'0': 700, '1': 300}."
+    ],
+    [
+     "Estimated probabilities",
+     "Counts divided by shots. Close to the true values, never exact."
+    ],
+    [
+     "Expectation values",
+     "Averages such as ⟨Z⟩ that feed optimizers, kernels and model outputs."
+    ],
+    [
+     "Error bars",
+     "Your job, not the SDK's: report shots and the standard error with every number."
+    ]
+   ],
+   "flowTitle": "How many shots do I need?",
+   "flow": [
+    "Pick the quantity: P(1) or ⟨Z⟩",
+    "Choose the target error ε",
+    "Shots ≈ p(1−p)/ε²",
+    "Multiply by circuits and iterations",
+    "Check time and cost budget"
+   ],
+   "flowCaption": "1,000 circuits in a training run at 2,100 shots each is 2.1 million shots.",
+   "example": {
+    "heading": "Can we trust this risk number?",
+    "question": "“Our quantum model gives a 0.3 default probability from 100 shots. Trust it?”",
+    "steps": [
+     "Standard error √(0.3 × 0.7 / 100) ≈ 0.046",
+     "95% interval: roughly 0.21 to 0.39",
+     "For ±0.01 you need about 2,100 shots per estimate"
+    ],
+    "result": "Too wide to price a loan. Report shots and error bars; budget shots before you start."
+   },
+   "pitfalls": [
+    "Reporting a probability from a few shots as if it were exact",
+    "Forgetting that measuring collapses the state mid-circuit",
+    "Comparing two models whose gap is smaller than the shot error",
+    "Budgeting shots for one circuit, not for a whole training run"
+   ],
+   "best": [
+    "Always report shots and a standard error or 95% interval",
+    "Fix and record random seeds so runs can be reproduced",
+    "Repeat experiments and look at the spread, not one lucky run",
+    "Use exact state vectors only for debugging, not for claims"
+   ],
+   "take": "One shot is one sample. Every quantum number is an estimate, its error shrinks like 1/√N, and it should always come with shots and error bars.",
+   "goals": [
+    "Explain what measurement does",
+    "Estimate probabilities from shot counts",
+    "Put error bars on every quantum result",
+    "Work out how many shots you need"
+   ]
+  }
+ },
+ {
+  "lec": 5,
+  "section": 2,
+  "sectionTitle": "Circuits and Algorithms",
+  "title": "Quantum Gates and Your First Circuit",
+  "sub": "X, Y, Z, H and rotations as matrices, chained into a circuit.",
+  "key": "CH05_quantum-gates-and-your-first-circuit",
+  "duration": "8:19",
+  "description": "Single-qubit gates as unitary matrices: X, Y, Z, H, S, T and the rotation gates. How a circuit chains them, why order matters, and how the same circuit looks in Qiskit, built and checked in NumPy.",
+  "drive": {
+   "video": "1-IUOgGdvjFAhP-90cHgwQab6Zv2niJSp",
+   "pptx": "16Ic2fFaaiJVvnpVIByWfzFVSgy39r5tW",
+   "folder": "1h9HXOucvauaSUL1CBtINtRjwD52o-zvl"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Gates are unitary matrices",
+     "text": "A one-qubit gate is a 2 × 2 matrix U. Applying it is matrix times vector: |ψ'⟩ = U|ψ⟩. Gates must be unitary, U†U = I, so total probability stays 1 and every gate can be undone.",
+     "panel": "What unitary buys you",
+     "points": [
+      "Probabilities still add up to 1 after every gate",
+      "Reversible: the conjugate transpose U† undoes U",
+      "Columns of U are where |0⟩ and |1⟩ end up",
+      "Only measurement is irreversible"
+     ]
+    },
+    {
+     "heading": "Rotations and the order of gates",
+     "text": "Rotation gates RX(θ), RY(θ) and RZ(θ) turn the Bloch point by any angle θ. A circuit is a list of gates applied left to right, so its matrix is the product in reverse: H then Z then H is H·Z·H.",
+     "panel": "Circuit rules",
+     "points": [
+      "Gates act left to right in a circuit diagram",
+      "Matrix of the whole circuit: last gate on the left",
+      "Order matters: XZ is not ZX",
+      "Gates that differ by a global phase act the same"
+     ]
+    }
+   ],
+   "cardsTitle": "Your gate toolkit",
+   "cards": [
+    [
+     "X",
+     "Bit flip (NOT): swaps |0⟩ and |1⟩"
+    ],
+    [
+     "Y",
+     "Bit flip plus a phase: turn about y"
+    ],
+    [
+     "Z",
+     "Phase flip: |1⟩ gets a minus sign"
+    ],
+    [
+     "H",
+     "Makes |+⟩ from |0⟩ and |−⟩ from |1⟩"
+    ],
+    [
+     "S and T",
+     "Phase turns of 90° and 45°"
+    ],
+    [
+     "RX, RY, RZ",
+     "Turn by any angle θ you choose"
+    ]
+   ],
+   "flowTitle": "Your first circuit",
+   "flow": [
+    "Start in |0⟩",
+    "H: equal superposition",
+    "Z: flip the phase of |1⟩",
+    "H: the paths interfere",
+    "Measure: always 1"
+   ],
+   "flowCaption": "In Qiskit: qc.h(0), qc.z(0), qc.h(0), then qc.measure_all(). The same math as our NumPy demo.",
+   "example": {
+    "heading": "Gates inside a QML model",
+    "question": "“Our QML model is full of RY(θ) gates. What are the trainable parameters?”",
+    "steps": [
+     "Each RY(θ) is a 2 × 2 rotation matrix with angle θ",
+     "The optimizer changes θ, which moves the qubit's state",
+     "The model's output is a measured probability or ⟨Z⟩"
+    ],
+    "result": "Trainable gates are rotations with learnable angles. Chapter 16 trains them."
+   },
+   "pitfalls": [
+    "Multiplying gate matrices in diagram order instead of reverse order",
+    "Forgetting the 1/√2 in H, so the state is no longer normalized",
+    "Assuming gates commute: XZ and ZX are different",
+    "Mixing up angle conventions: RY(θ) turns the Bloch point by θ, amplitudes by θ/2"
+   ],
+   "best": [
+    "Unit-test every gate: check unitarity and its action on |0⟩ and |1⟩",
+    "Check known identities such as HZH = X and HXH = Z",
+    "Compare circuits up to global phase, never with exact equality",
+    "Prototype in NumPy, then rebuild the same circuit in Qiskit or PennyLane"
+   ],
+   "take": "A gate is a unitary matrix, and a circuit is gates multiplied in reverse order. Rotations with angles are how data and training enter.",
+   "goals": [
+    "Write the main gates as matrices",
+    "Check that a gate is unitary",
+    "Chain gates into a circuit, in order",
+    "Map a NumPy circuit to Qiskit code"
+   ]
+  }
+ },
+ {
+  "lec": 6,
+  "section": 2,
+  "sectionTitle": "Circuits and Algorithms",
+  "title": "Entanglement, CNOT and Bell States",
+  "sub": "Two-qubit circuits, tensor products and correlations.",
+  "key": "CH06_entanglement-cnot-and-bell-states",
+  "duration": "8:43",
+  "description": "How several qubits combine through the tensor product, what the CNOT gate does, how H plus CNOT creates a Bell pair, how to tell product states from entangled ones, and a three-qubit GHZ state, all in NumPy.",
+  "drive": {
+   "video": "1XtwmkyXeDgeY5ogQQJr_bJaQC1bIwV8m",
+   "pptx": "1-aIlz6qBnE2XLLFuesLLWFSt8q4gEdAv",
+   "folder": "12-5-rkkbcyriCBjICusLR-EFbGz2huOv"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Two qubits, four amplitudes",
+     "text": "Two qubits have four basis states: |00⟩, |01⟩, |10⟩, |11⟩, so four amplitudes. Independent qubits combine with the tensor product, np.kron(a, b) in NumPy. n qubits need 2ⁿ amplitudes.",
+     "panel": "Why this matters",
+     "points": [
+      "The state of n qubits is one vector of 2ⁿ numbers",
+      "30 qubits: about a billion amplitudes to simulate",
+      "H on qubit 0 only: np.kron(H, I) on the pair",
+      "Bit order is a convention: check your SDK's"
+     ]
+    },
+    {
+     "heading": "CNOT and entanglement",
+     "text": "CNOT flips the target qubit when the control qubit is 1. H on qubit 0, then CNOT, turns |00⟩ into the Bell state (|00⟩ + |11⟩)/√2. It isn't a product of two one-qubit states: it is entangled.",
+     "panel": "What entanglement means",
+     "points": [
+      "Measure one qubit and you know the other's result",
+      "Each qubit alone looks like a fair coin",
+      "It does not send messages faster than light",
+      "Entangling gates are what make quantum circuits hard to fake"
+     ]
+    }
+   ],
+   "cardsTitle": "The four Bell states",
+   "cards": [
+    [
+     "Φ⁺ from |00⟩",
+     "(|00⟩ + |11⟩)/√2. Results always agree: 00 or 11."
+    ],
+    [
+     "Ψ⁺ from |01⟩",
+     "(|01⟩ + |10⟩)/√2. Results always disagree: 01 or 10."
+    ],
+    [
+     "Φ⁻ from |10⟩",
+     "(|00⟩ − |11⟩)/√2. Like Φ⁺, with a relative minus sign."
+    ],
+    [
+     "Ψ⁻ from |11⟩",
+     "(|01⟩ − |10⟩)/√2. Always disagree, with a minus sign."
+    ]
+   ],
+   "flowTitle": "Make a Bell pair",
+   "flow": [
+    "Start in |00⟩",
+    "H on qubit 0",
+    "CNOT: control 0, target 1",
+    "Measure both qubits",
+    "Only 00 or 11 appear"
+   ],
+   "flowCaption": "Qiskit: qc.h(0), qc.cx(0, 1), qc.measure_all(). Noisy hardware also shows a few 01 and 10.",
+   "example": {
+    "heading": "Correlated risk, the quantum way?",
+    "question": "“Can entanglement model correlated defaults across our loan book?”",
+    "steps": [
+     "A Bell pair is two perfectly correlated outcomes",
+     "Rotations plus CNOTs can set weaker correlations",
+     "Loading a real correlation structure costs many gates"
+    ],
+    "result": "Used in quantum risk research; no proven edge over classical correlation models yet."
+   },
+   "pitfalls": [
+    "Mixing up bit order: Qiskit prints qubit 0 on the right of the bitstring",
+    "Believing entanglement lets you send messages faster than light",
+    "Calling every correlation entanglement: classical coins can be correlated too",
+    "Forgetting that memory doubles with each qubit you simulate"
+   ],
+   "best": [
+    "Write down your bit-order convention at the top of every notebook",
+    "Check a Bell histogram first: it's the hello world of hardware",
+    "Test entanglement with the SVD trick for small states",
+    "Count CNOTs: they are the most error-prone gates on real hardware"
+   ],
+   "take": "n qubits share one vector of 2ⁿ amplitudes. H plus CNOT creates entanglement: correlations that no product of single qubits can explain.",
+   "goals": [
+    "Combine qubits with the tensor product",
+    "Use CNOT to create a Bell pair",
+    "Tell product states from entangled ones",
+    "Read Bell and GHZ measurement counts"
+   ]
+  }
+ },
+ {
+  "lec": 7,
+  "section": 2,
+  "sectionTitle": "Circuits and Algorithms",
+  "title": "Teleportation, Superdense Coding and QKD",
+  "sub": "Protocols that use entanglement and measurement, from teleporting a qubit to sharing a secret key.",
+  "key": "CH07_teleportation-superdense-coding-and-qkd",
+  "duration": "9:52",
+  "description": "Entanglement as a resource: quantum teleportation, superdense coding and the BB84 quantum key distribution protocol, simulated in NumPy, including how an eavesdropper shows up as a high error rate.",
+  "drive": {
+   "video": "1emaKaWGT15C4fbkcpn0V-VdYci8Yn4I_",
+   "pptx": "1-iWhAAin2YPreCp_ypC55DKSwPmxoc8z",
+   "folder": "1n-DGKfftSVx4I6aQlEgihdXo_Hq4UUH_"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Teleportation: moving a state",
+     "text": "Teleportation moves an unknown qubit state from Alice to Bob. It uses one shared Bell pair and two ordinary bits. No matter travels, and Alice's original is destroyed.",
+     "panel": "The recipe",
+     "points": [
+      "Alice and Bob share a Bell pair in advance",
+      "Alice does CNOT and H, then measures two bits",
+      "She sends the two bits over a normal channel",
+      "Bob applies X and Z fixes: he now holds the state"
+     ]
+    },
+    {
+     "heading": "Quantum key distribution",
+     "text": "QKD lets two parties grow a shared secret key. Measuring a qubit in the wrong basis disturbs it, so an eavesdropper leaves errors that Alice and Bob can detect.",
+     "panel": "Why it works",
+     "points": [
+      "Unknown states can't be copied: the no-cloning rule",
+      "Reading in the wrong basis gives a random result",
+      "Errors reveal a listener before the key is used",
+      "Needs photon hardware, unlike post-quantum crypto"
+     ]
+    }
+   ],
+   "cardsTitle": "Four rules behind these protocols",
+   "cards": [
+    [
+     "Bell pairs are fuel",
+     "Each teleport or superdense message uses up one shared Bell pair, prepared in advance."
+    ],
+    [
+     "No faster than light",
+     "Bob's qubit is useless until Alice's two classical bits arrive, so no message beats light."
+    ],
+    [
+     "No-cloning",
+     "Nobody can copy an unknown qubit, so teleportation moves a state and Eve can't keep a copy."
+    ],
+    [
+     "Measurement disturbs",
+     "Reading a qubit in the wrong basis randomizes it, and that leaves detectable errors."
+    ]
+   ],
+   "flowTitle": "BB84 in five steps",
+   "flow": [
+    "Alice sends random bits in random bases",
+    "Bob reads each in a random basis",
+    "Compare bases in public, keep matches",
+    "Check a sample: error rate (QBER)",
+    "Low errors: fix, shrink key; else abort"
+   ],
+   "flowCaption": "With an intercept-resend eavesdropper, about 25% of the kept bits disagree. That's the alarm.",
+   "example": {
+    "heading": "Should a bank use QKD?",
+    "question": "“Should our bank protect the link between its data centres with QKD?”",
+    "steps": [
+     "QKD needs dedicated fibre links and photon hardware",
+     "Distance is limited; long routes need trusted relay nodes",
+     "PQC upgrades software on the networks you already run"
+    ],
+    "result": "QKD can suit a few high-value links. Most banks start with a PQC migration plan."
+   },
+   "pitfalls": [
+    "Thinking teleportation sends matter, or sends messages faster than light",
+    "Forgetting that every protocol run consumes a Bell pair",
+    "Calling QKD unbreakable: real devices have side channels and need authentication",
+    "Confusing QKD (quantum hardware) with post-quantum cryptography (new math)"
+   ],
+   "best": [
+    "Simulate each protocol and check fidelity or QBER before trusting it",
+    "Track Bell pairs, classical bits and losses as real resource costs",
+    "Treat QKD as a niche link tool and plan PQC for everything else",
+    "Use Qiskit's teleportation and BB84 tutorials to go deeper"
+   ],
+   "take": "Entanglement is a resource, and measurement leaves fingerprints. Bell pairs power teleportation and superdense coding; disturbance exposes eavesdroppers.",
+   "goals": [
+    "Treat a Bell pair as a resource",
+    "Explain teleportation step by step",
+    "Send two bits with one qubit",
+    "Simulate BB84 and spot an eavesdropper"
+   ]
+  }
+ },
+ {
+  "lec": 8,
+  "section": 2,
+  "sectionTitle": "Circuits and Algorithms",
+  "title": "Grover Search and Amplitude Amplification",
+  "sub": "A quadratic speedup for unstructured search, and what it really assumes.",
+  "key": "CH08_grover-search-and-amplitude-amplification",
+  "duration": "8:53",
+  "description": "How Grover's algorithm uses an oracle and a diffusion step to amplify the right answer, why the number of iterations matters, a 3-qubit simulation in NumPy, and an honest look at the assumptions behind its quadratic speedup.",
+  "drive": {
+   "video": "1tJ9BQH9anhawPScvmDIRlwJrIRLn_NPT",
+   "pptx": "12PNo4UIKM17pW22y672MjPDdySaF5GUL",
+   "folder": "1JXVcorLn-WC33X_6YkoWdYimWDUENoIe"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Searching without structure",
+     "text": "Grover's problem: N possible answers, no order or index, and a check that says yes for the right one. Classically you need about N/2 checks on average. Grover needs about (π/4)·√N.",
+     "panel": "The setup",
+     "points": [
+      "N candidates, encoded on n qubits: N = 2ⁿ",
+      "An oracle recognizes the answer: yes or no",
+      "Cost is counted in oracle calls, called queries",
+      "Quadratic speedup: √N queries, not N"
+     ]
+    },
+    {
+     "heading": "Amplitude amplification",
+     "text": "Start with every answer equally likely. The oracle flips the sign of the right answer's amplitude. Diffusion reflects all amplitudes about their average, which grows the flipped one.",
+     "panel": "What each round does",
+     "points": [
+      "Oracle: multiply the marked amplitude by -1",
+      "Diffusion: reflect every amplitude about the mean",
+      "Each round makes the marked amplitude bigger",
+      "Too many rounds overshoot and it shrinks again"
+     ]
+    }
+   ],
+   "cardsTitle": "What the speedup assumes",
+   "cards": [
+    [
+     "No structure to exploit",
+     "If the data is sorted or indexed, classical search is already fast, so Grover adds nothing."
+    ],
+    [
+     "A cheap oracle",
+     "The check must run as a quantum circuit. Loading N records into it costs about N steps."
+    ],
+    [
+     "Quadratic, not exponential",
+     "A million checks become about 785 queries. Big, but not magic, and overheads eat into it."
+    ],
+    [
+     "Fault-tolerant hardware",
+     "Long Grover circuits need error correction, which adds large constant costs."
+    ]
+   ],
+   "flowTitle": "The Grover circuit, step by step",
+   "flow": [
+    "H on every qubit: all answers equal",
+    "Oracle flips the marked sign",
+    "Diffusion: reflect about the mean",
+    "Repeat about (π/4)·√N times",
+    "Measure: the answer is likely"
+   ],
+   "flowCaption": "Every iteration is one oracle query. Stop at the right count: more is not better.",
+   "example": {
+    "heading": "Grover and a fraud database",
+    "question": "“Can Grover search our transaction database for fraud faster?”",
+    "steps": [
+     "Your database is indexed: classical lookups are already fast",
+     "Loading N records into an oracle costs about N steps",
+     "Grover fits brute-force problems, such as key search"
+    ],
+    "result": "Not for indexed data. Grover matters as a subroutine, and it's why AES-256 is advised."
+   },
+   "pitfalls": [
+    "Calling Grover an exponential speedup: it is quadratic",
+    "Ignoring the cost of building the oracle and loading the data",
+    "Running too many iterations, so the probability falls again",
+    "Comparing against a slow classical search instead of an index or a hash"
+   ],
+   "best": [
+    "Count oracle queries and also the full circuit depth",
+    "Use about (π/4)·√N iterations for one marked item",
+    "Compare with the best classical method, not plain search",
+    "Use Grover's idea as a subroutine, such as amplitude estimation"
+   ],
+   "take": "Grover uses interference to grow the right answer's amplitude: √N queries instead of N. It's a real, quadratic speedup, but only for unstructured problems with a cheap oracle.",
+   "goals": [
+    "Explain the oracle and diffusion steps",
+    "Simulate Grover search on 3 qubits",
+    "Pick the right number of iterations",
+    "Judge what the speedup really assumes"
+   ]
+  }
+ },
+ {
+  "lec": 9,
+  "section": 3,
+  "sectionTitle": "Real Hardware and Quantum Security",
+  "title": "QFT, Phase Estimation and Shor's Algorithm",
+  "sub": "The Fourier engine behind factoring, and what it means for today's encryption.",
+  "key": "CH09_qft-phase-estimation-and-shors-algorithm",
+  "duration": "9:44",
+  "description": "The quantum Fourier transform as a matrix, how phase estimation reads a phase into bits, and how Shor's algorithm turns period finding into factoring, with a NumPy demo that factors 15 and an honest look at the threat to RSA.",
+  "drive": {
+   "video": "1CTw2l0vVBS4CUdhfU60clmDakHH21M0U",
+   "pptx": "1Ot27D8IiOf8VKVudVujyvQmMkBvaaCzr",
+   "folder": "1vLRr4I3svaTNCa2tZCfkp3IOaBgE7M-f"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "The quantum Fourier transform",
+     "text": "The QFT applies the discrete Fourier transform to a state's amplitudes. It turns a repeating pattern into sharp peaks that a measurement is likely to find.",
+     "panel": "Key facts",
+     "points": [
+      "Acts on N = 2ⁿ amplitudes held by n qubits",
+      "Period r in the input: peaks at multiples of N/r",
+      "About n² gates, versus N log N for a classical FFT",
+      "Catch: you can only sample the output, not read it"
+     ]
+    },
+    {
+     "heading": "Phase estimation",
+     "text": "If a gate U leaves a state unchanged apart from a phase e^(2πiφ), phase estimation measures φ. Controlled powers of U write φ into a register; the inverse QFT turns it into bits.",
+     "panel": "How precise is it?",
+     "points": [
+      "n counting qubits give about n binary digits of φ",
+      "Exact when φ fits in n bits, else the nearest is likely",
+      "The core of Shor's algorithm and of chemistry methods",
+      "Deep, controlled circuits: needs low-error hardware"
+     ]
+    }
+   ],
+   "cardsTitle": "What Shor means for security",
+   "cards": [
+    [
+     "RSA and ECC at risk",
+     "Shor solves factoring and discrete logarithms, the math behind RSA and elliptic-curve crypto."
+    ],
+    [
+     "Not today",
+     "Hardware demos have only factored tiny numbers, such as 15 and 21."
+    ],
+    [
+     "Needs fault tolerance",
+     "Breaking RSA-2048 needs many error-corrected qubits and very deep circuits."
+    ],
+    [
+     "Harvest now, decrypt later",
+     "Encrypted data stolen today could be decrypted in the future, so plan ahead."
+    ]
+   ],
+   "flowTitle": "Shor's algorithm in four steps",
+   "flow": [
+    "Pick a random a smaller than N",
+    "Quantum: find the period r of aˣ mod N",
+    "Check r is even and a^(r/2) ≠ −1 mod N",
+    "gcd(a^(r/2) ± 1, N) gives the factors"
+   ],
+   "flowCaption": "Only step 2 is quantum: phase estimation finds the period. Everything else is ordinary arithmetic.",
+   "example": {
+    "heading": "A payments team asks about Shor",
+    "question": "“Should our payments team worry about Shor's algorithm today?”",
+    "steps": [
+     "RSA and ECC protect your TLS, cards and signatures",
+     "No machine today can factor a 2048-bit RSA key",
+     "Long-lived secrets can be stolen now, decrypted later"
+    ],
+    "result": "Not an emergency, but a planning item: inventory your crypto and plan PQC."
+   },
+   "pitfalls": [
+    "Treating the QFT as a faster FFT for your data: you can only sample the output",
+    "Believing RSA is already broken: only tiny numbers have been factored",
+    "Forgetting that elliptic-curve crypto is at risk too, not just RSA",
+    "Ignoring the error correction Shor needs when reading timelines"
+   ],
+   "best": [
+    "Check your QFT against NumPy's FFT on small sizes",
+    "Add counting qubits until the phase is precise enough",
+    "Keep the quantum step (period finding) separate from the classical math",
+    "Read resource estimates in logical qubits, depth and error rates"
+   ],
+   "take": "The QFT turns hidden periods into peaks. Phase estimation reads them as bits, and Shor uses that to factor. The threat to RSA is real but needs fault-tolerant hardware.",
+   "goals": [
+    "Explain what the QFT does to a state",
+    "Read a phase with phase estimation",
+    "Factor 15 with the period-finding trick",
+    "Judge Shor's real threat to encryption"
+   ]
+  }
+ },
+ {
+  "lec": 10,
+  "section": 3,
+  "sectionTitle": "Real Hardware and Quantum Security",
+  "title": "Noise, Decoherence and Error Correction",
+  "sub": "Why real quantum computers are hard, and how error mitigation and correction fight back.",
+  "key": "CH10_noise-decoherence-and-error-correction",
+  "duration": "9:14",
+  "description": "Where quantum errors come from, why deeper circuits fail, how decoherence destroys interference, the difference between error mitigation and error correction, and a NumPy noise model plus a 3-qubit repetition code.",
+  "drive": {
+   "video": "1-vWoLoTxVJUcrjyXyoFsj4U4rGcscy_T",
+   "pptx": "1Ne51Li4XNI4cjTOltmiWxEQhUiSleeC5",
+   "folder": "1wgfIGyC6U02UthR0uGoZ8Q9GxM-25B3d"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Why qubits are fragile",
+     "text": "A qubit must be isolated from the world, yet we need to control it and read it. Every stray interaction leaks information, and every gate and readout is slightly imperfect.",
+     "panel": "Where errors come from",
+     "points": [
+      "Decoherence: superposition fades over time (T1, T2)",
+      "Gate errors: every operation is slightly off",
+      "Readout errors: a 0 is sometimes read as a 1",
+      "Crosstalk: neighbouring qubits disturb each other"
+     ]
+    },
+    {
+     "heading": "Deeper circuits, more errors",
+     "text": "Errors compound. With a 1% error per gate, a circuit of a hundred gates is already badly blurred. That's why today's machines are called NISQ: noisy, intermediate-scale quantum.",
+     "panel": "What that means for you",
+     "points": [
+      "Keep circuits shallow and use few two-qubit gates",
+      "Run the same circuit with and without a noise model",
+      "Mitigation reduces the damage; correction removes it",
+      "Correction needs many physical qubits per logical one"
+     ]
+    }
+   ],
+   "cardsTitle": "Four ways to fight noise",
+   "cards": [
+    [
+     "Better hardware",
+     "Longer coherence times and more accurate gates and readout, at the physics level."
+    ],
+    [
+     "Smarter circuits",
+     "Fewer gates and a better layout on the chip, so there's less time for errors."
+    ],
+    [
+     "Error mitigation",
+     "Readout correction or zero-noise extrapolation: clean up results with more shots."
+    ],
+    [
+     "Error correction",
+     "Spread one logical qubit over many physical qubits and fix errors as they happen."
+    ]
+   ],
+   "flowTitle": "The 3-qubit repetition code",
+   "flow": [
+    "Copy the bit onto 3 qubits: 000 or 111",
+    "Noise flips some copies",
+    "Check parities, not the data itself",
+    "Majority vote fixes any single flip"
+   ],
+   "flowCaption": "Real codes, like the surface code, also fix phase errors, and only help below an error-rate threshold.",
+   "example": {
+    "heading": "Can we trust a noisy result?",
+    "question": "“A vendor ran our portfolio model on 100 qubits. Can we trust it?”",
+    "steps": [
+     "Ask for circuit depth and the two-qubit gate count",
+     "Ask for error rates and whether mitigation was used",
+     "Compare with a classical solver on the same data"
+    ],
+    "result": "Deep circuits on noisy qubits can return near-random answers. Ask for the numbers."
+   },
+   "pitfalls": [
+    "Trusting ideal-simulator results as if they came from real hardware",
+    "Counting qubits but ignoring circuit depth and error rates",
+    "Calling error mitigation 'error correction'",
+    "Assuming a logical qubit costs one physical qubit"
+   ],
+   "best": [
+    "Run every circuit with and without a noise model",
+    "Record depth, two-qubit gates, shots and device error rates",
+    "Use readout mitigation as a cheap first step on hardware",
+    "Report whether results came from a simulator or real hardware"
+   ],
+   "take": "Errors add up with every gate and every moment of waiting. Keep circuits shallow, measure the noise, and remember that correction costs many physical qubits per logical one.",
+   "goals": [
+    "Name the main sources of errors",
+    "Show why deep circuits are fragile",
+    "Tell error mitigation from correction",
+    "Simulate a 3-qubit repetition code"
+   ]
+  }
+ },
+ {
+  "lec": 11,
+  "section": 3,
+  "sectionTitle": "Real Hardware and Quantum Security",
+  "title": "Quantum Hardware, Software and the Cloud",
+  "sub": "Platforms, SDKs, transpilers and hybrid workflows: how your circuit reaches a real chip.",
+  "key": "CH11_quantum-hardware-software-and-the-cloud",
+  "duration": "8:39",
+  "description": "The main qubit technologies, the quantum software stack and cloud access, what a transpiler does to your circuit, and a tiny NumPy transpiler that shows how native gates and chip connectivity change gate counts and depth.",
+  "drive": {
+   "video": "1Nu8IhzgHl6F4-qZ4VJ7xKAwsFyhzWss2",
+   "pptx": "17LMyrdJrGJrNFbpcAib1dmRUd-u-SAJH",
+   "folder": "1duOveI4ZN3Gjkmo6KcwYez6S4x-xcB2L"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "The hardware landscape",
+     "text": "Several technologies compete to build qubits. None has won yet. Each trades off gate speed, error rates, how qubits connect, and how far it can scale.",
+     "panel": "Main approaches",
+     "points": [
+      "Superconducting: fast gates, fixed neighbour links",
+      "Trapped ions: every qubit links to every other, slower",
+      "Neutral atoms: large arrays, qubits can be moved",
+      "Photonic: qubits made of light, natural for networks"
+     ]
+    },
+    {
+     "heading": "The software stack",
+     "text": "You write circuits in Python with an SDK. A transpiler rewrites them for a chip's native gates and connections. The cloud queues the job on a simulator or a real device.",
+     "panel": "The layers",
+     "points": [
+      "SDKs: Qiskit, PennyLane, Cirq",
+      "Transpiler: native gates, layout, routing, cleanup",
+      "Cloud: IBM Quantum, Azure Quantum; jobs wait in queues",
+      "Versions change fast: pin them and check the docs"
+     ]
+    }
+   ],
+   "cardsTitle": "What the transpiler does",
+   "cards": [
+    [
+     "Native gates",
+     "Rewrite every gate in the few gates the chip really runs, such as RZ, RX and CNOT."
+    ],
+    [
+     "Layout",
+     "Choose which physical qubit plays each logical qubit, preferring the best ones."
+    ],
+    [
+     "Routing",
+     "Insert SWAPs when two qubits that must interact aren't linked. Each SWAP costs 3 CNOTs."
+    ],
+    [
+     "Optimization",
+     "Merge and cancel gates to cut depth, because every gate adds noise."
+    ]
+   ],
+   "flowTitle": "From notebook to quantum chip",
+   "flow": [
+    "Write the circuit in an SDK",
+    "Test on a simulator, with a noise model",
+    "Transpile for the target device",
+    "Submit to the cloud and run shots",
+    "Mitigate, analyse, compare to classical"
+   ],
+   "flowCaption": "Most of the work stays classical: the quantum chip is one step inside a hybrid workflow.",
+   "example": {
+    "heading": "Picking a platform for a pilot",
+    "question": "“Which quantum platform should our fintech team use for a first pilot?”",
+    "steps": [
+     "Start with one SDK and a local simulator, at no cost",
+     "Pick hardware by connectivity, error rates and queue time",
+     "Budget for shots, queue waits and repeated runs"
+    ],
+    "result": "Simulate first. Then pick a device that fits your circuit, not the biggest qubit count."
+   },
+   "pitfalls": [
+    "Choosing hardware by qubit count alone",
+    "Reporting the circuit you wrote, not the one the transpiler produced",
+    "Forgetting queue time and repeated runs when planning a budget",
+    "Letting SDK versions drift so last month's notebook breaks"
+   ],
+   "best": [
+    "Inspect the transpiled circuit: depth and two-qubit gate count",
+    "Design circuits that match the device's connectivity",
+    "Pin SDK versions and record the device and date of every run",
+    "Start on simulators; use hardware to measure noise, not to learn"
+   ],
+   "take": "Your circuit isn't what runs. The transpiler rewrites it for the chip's gates and links, and that decides depth, CNOT count and noise. Pick hardware that fits the circuit.",
+   "goals": [
+    "Compare the main qubit technologies",
+    "Map the SDK, transpiler and cloud stack",
+    "See how connectivity adds SWAP gates",
+    "Choose a platform for a first pilot"
+   ]
+  }
+ },
+ {
+  "lec": 12,
+  "section": 3,
+  "sectionTitle": "Real Hardware and Quantum Security",
+  "title": "Post-Quantum Cryptography and Security",
+  "sub": "Shor's threat, PQC, QKD and crypto inventories.",
+  "key": "CH12_post-quantum-cryptography-and-security",
+  "duration": "10:00",
+  "description": "Why a large quantum computer threatens RSA and elliptic-curve cryptography, harvest now decrypt later, Mosca's rule, the NIST post-quantum standards ML-KEM, ML-DSA and SLH-DSA, how PQC differs from QKD, and a crypto inventory risk check in NumPy on synthetic systems.",
+  "drive": {
+   "video": "15EmnS4Bbnh5kx8eA1dM-2pHfnRQ9qkzo",
+   "pptx": "1eWQPMUYC2K-dYQUVf4i8knr1fNG8BQfF",
+   "folder": "15QFkeJPq9Ns4GGU2lJI1doEO8c7n3qO9"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Why quantum threatens today's crypto",
+     "text": "RSA and elliptic-curve cryptography rely on maths problems that are hard for classical computers. Shor's algorithm could solve them on a large, fault-tolerant quantum computer. Symmetric ciphers like AES are only weakened, by Grover.",
+     "panel": "What's at risk",
+     "points": [
+      "Public-key: RSA, ECDH, ECDSA could be broken",
+      "Symmetric: AES survives, use 256-bit keys",
+      "Hashes such as SHA-256 stay in use",
+      "No such quantum computer exists yet"
+     ]
+    },
+    {
+     "heading": "Harvest now, decrypt later",
+     "text": "An attacker can record encrypted traffic today and store it, then decrypt it years later when a capable quantum computer exists. Data that must stay secret for a long time is already at risk.",
+     "panel": "Mosca's rule",
+     "points": [
+      "x: years the data must stay secret",
+      "y: years your migration will take",
+      "z: years until a capable quantum computer",
+      "If x plus y is greater than z, act now"
+     ]
+    }
+   ],
+   "cardsTitle": "The new standards, and QKD",
+   "cards": [
+    [
+     "ML-KEM · FIPS 203",
+     "Key establishment based on lattices. Replaces RSA and ECDH key exchange, for example in TLS."
+    ],
+    [
+     "ML-DSA · FIPS 204",
+     "Lattice-based digital signatures. The general-purpose replacement for RSA and ECDSA signatures."
+    ],
+    [
+     "SLH-DSA · FIPS 205",
+     "Hash-based signatures. Larger and slower, but built on well-understood hash functions."
+    ],
+    [
+     "QKD is different",
+     "Uses quantum hardware and links to share keys, like BB84. Specialised, not a drop-in fix."
+    ]
+   ],
+   "flowTitle": "A practical migration roadmap",
+   "flow": [
+    "Inventory every use of crypto",
+    "Rank by Mosca's rule and impact",
+    "Test PQC and hybrid modes",
+    "Migrate the riskiest first",
+    "Build crypto-agility",
+    "Re-check every year"
+   ],
+   "flowCaption": "Most of the work is finding where crypto lives: protocols, certificates, libraries, vendors and HSMs.",
+   "example": {
+    "heading": "A bank's loan archive",
+    "question": "“Our loan archive is encrypted with RSA keys. Do we really need to act now?”",
+    "steps": [
+     "Shelf life x: records kept secret for 25 years",
+     "Migration y: about 5 years across many systems",
+     "Even an optimistic z of 15 years is less than 30"
+    ],
+    "result": "Yes, start now. Data harvested today could be readable long before it expires."
+   },
+   "pitfalls": [
+    "Waiting for a quantum computer to appear before starting",
+    "Confusing PQC, which runs on normal computers, with QKD",
+    "Panicking about AES instead of moving to 256-bit keys",
+    "Writing your own crypto instead of using vetted libraries"
+   ],
+   "best": [
+    "Keep a living inventory of algorithms, keys and certificates",
+    "Prioritise long-lived secrets and signing keys",
+    "Use hybrid key exchange while trust in PQC grows",
+    "Design for crypto-agility and ask vendors for PQC roadmaps"
+   ],
+   "take": "Shor's algorithm threatens RSA and ECC, not AES. Data harvested today can be read later, so inventory your crypto and migrate long-lived secrets to PQC first.",
+   "goals": [
+    "Explain how Shor threatens RSA and ECC",
+    "Tell PQC apart from QKD",
+    "Apply Mosca's rule to real systems",
+    "Rank a crypto inventory by risk"
+   ]
+  }
+ },
+ {
+  "lec": 13,
+  "section": 4,
+  "sectionTitle": "Quantum Machine Learning",
+  "title": "Quantum Machine Learning: The Landscape",
+  "sub": "Where QML fits, and how to judge claims fairly.",
+  "key": "CH13_quantum-machine-learning-the-landscape",
+  "duration": "9:33",
+  "description": "What quantum machine learning is, the hybrid quantum-classical loop, where QML is being explored in finance, where the hidden costs are, and a fair comparison in NumPy: quantum features with shot noise against weak and strong classical baselines, plus a claim checklist.",
+  "drive": {
+   "video": "1SDzTN-o6qi5Owvhs51AKDN7Lw3HnlusA",
+   "pptx": "1cBx5IYLN59WGVplnbsJLrjDsuehnCXru",
+   "folder": "1XAKRaNiRKug5B-RJnM5uXrJvJfWSfSqA"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "What is quantum machine learning?",
+     "text": "QML combines quantum circuits with machine-learning tasks such as classification, anomaly detection and optimisation. Today it is almost always hybrid: classical code prepares data and trains, and a quantum circuit does one part of the job.",
+     "panel": "The main families",
+     "points": [
+      "Quantum kernels: circuits measure similarity",
+      "Variational classifiers: circuits with trainable angles",
+      "Hybrid optimisers: QAOA and VQE inside a loop",
+      "Active research, not a guaranteed upgrade"
+     ]
+    },
+    {
+     "heading": "Where the hidden costs are",
+     "text": "A QML result is only meaningful once you count everything it costs. Loading data into qubits, repeating circuits for shots, and fighting noise can wipe out any gain on paper.",
+     "panel": "Always count",
+     "points": [
+      "Data loading: encoding cost per data point",
+      "Shots: every number is an average of many runs",
+      "Noise and depth on real hardware",
+      "Trainability: gradients can vanish as circuits grow"
+     ]
+    }
+   ],
+   "cardsTitle": "Where QML is explored in finance",
+   "cards": [
+    [
+     "Fraud and anomalies",
+     "Classify suspicious transactions on a small, reduced feature set. Class imbalance matters."
+    ],
+    [
+     "Credit risk",
+     "Quantum feature maps for default prediction, tested for stability against classical models."
+    ],
+    [
+     "Market regimes",
+     "Classify calm, stressed or trending markets from a handful of indicators."
+    ],
+    [
+     "Portfolio and risk",
+     "Hybrid optimisation and sampling for selection and scenario analysis."
+    ]
+   ],
+   "flowTitle": "The hybrid QML loop",
+   "flow": [
+    "Prep: scale and reduce",
+    "Encode into a circuit",
+    "Run with many shots",
+    "Average the outcomes",
+    "Update model or optimiser",
+    "Compare with baselines"
+   ],
+   "flowCaption": "The quantum circuit is one step. Everything else runs on classical computers, often on a GPU or in the cloud.",
+   "example": {
+    "heading": "Judging a vendor claim",
+    "question": "“A vendor says their quantum model beats our fraud model. Should we buy?”",
+    "steps": [
+     "Which baseline? Was it a strong, tuned classical model?",
+     "What did it cost? Qubits, depth, shots, noise, data loading",
+     "Is it robust? Same split, several seeds, enough test data"
+    ],
+    "result": "Treat advantage as a hypothesis to test on your own data, not as an assumption."
+   },
+   "pitfalls": [
+    "Beating a weak baseline and calling it quantum advantage",
+    "Ignoring data loading, shots and noise in the cost",
+    "Small test sets and one lucky seed",
+    "Using a circuit a laptop can simulate exactly, and calling it quantum"
+   ],
+   "best": [
+    "Build the strong classical baseline first",
+    "Keep the model and data split fixed; change only the features",
+    "Repeat over several seeds and report the spread",
+    "Publish qubits, depth, shots, noise and negative results"
+   ],
+   "take": "QML is hybrid and experimental. A result counts only against a strong classical baseline, with every cost reported: data loading, shots, depth and noise.",
+   "goals": [
+    "Explain what QML is and where it fits",
+    "Describe the hybrid QML loop",
+    "Compare QML with fair baselines",
+    "Judge a QML claim with a checklist"
+   ]
+  }
+ },
+ {
+  "lec": 14,
+  "section": 4,
+  "sectionTitle": "Quantum Machine Learning",
+  "title": "Encoding Data into Qubits",
+  "sub": "Basis, angle and amplitude encoding, and what each one costs.",
+  "key": "CH14_encoding-data-into-qubits",
+  "duration": "9:06",
+  "description": "Why every QML model starts with a feature map, how basis, angle and amplitude encoding load the same data, how many qubits and how deep a circuit each needs, the data loading problem, and a NumPy demo that encodes one synthetic transaction three ways.",
+  "drive": {
+   "video": "1amwR3LEX3VgJOkixgjw3ODrVKX9uLAMC",
+   "pptx": "1Hpgyn2bMiPmvLAbt3SupI5i7PD-sbQrg",
+   "folder": "1RDyXoOLs7YpWkj0WoJsvAWNFSlRkmV8H"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Why encoding matters",
+     "text": "Quantum circuits work on qubits, not on tables of numbers. The first step of every QML model is a feature map that turns a data row into a quantum state. That choice sets the qubit count, the depth and what the model can learn.",
+     "panel": "Three common encodings",
+     "points": [
+      "Basis: bits become one basis state",
+      "Angle: each feature sets a rotation angle",
+      "Amplitude: the vector becomes the amplitudes",
+      "Each trades qubits against circuit depth"
+     ]
+    },
+    {
+     "heading": "The data loading problem",
+     "text": "Amplitude encoding packs d values into only log2 of d qubits. But preparing an arbitrary state usually needs a circuit with about as many operations as there are values, repeated for every data point.",
+     "panel": "Read the small print",
+     "points": [
+      "Few qubits, but a deep preparation circuit",
+      "Loading is repeated for every data point and shot",
+      "Reading results back needs many shots",
+      "Some speedups assume a fast quantum memory, QRAM"
+     ]
+    }
+   ],
+   "cardsTitle": "Three encodings, side by side",
+   "cards": [
+    [
+     "Basis encoding",
+     "|1010⟩ is one basis state: bits map straight to it. Natural for binary data; real values get rounded."
+    ],
+    [
+     "Angle encoding",
+     "Each feature x sets a rotation RY(πx). One qubit per feature, depth 1, hardware friendly."
+    ],
+    [
+     "Amplitude encoding",
+     "d values become the amplitudes of log2 d qubits. Compact, but costly to prepare."
+    ],
+    [
+     "Scale first",
+     "Rotations repeat every 2π, so scale each feature to a fixed range, like 0 to 1."
+    ]
+   ],
+   "flowTitle": "Choosing an encoding",
+   "flow": [
+    "Reduce the features",
+    "Scale to a fixed range",
+    "Pick an encoding that fits",
+    "Check depth and shots",
+    "Test against a baseline"
+   ],
+   "flowCaption": "On today's hardware, fewer features with simple angle encoding usually beats packing in everything.",
+   "example": {
+    "heading": "Credit features on a small device",
+    "question": "“We have 30 credit features and a 12-qubit device. How do we encode them?”",
+    "steps": [
+     "Angle: needs 30 qubits, so it doesn't fit",
+     "Amplitude: only 5 qubits, but a deep preparation circuit",
+     "Practical: reduce to 8 to 12 features, then angle-encode"
+    ],
+    "result": "Reduce features first, then choose the encoding that fits both qubits and depth."
+   },
+   "pitfalls": [
+    "Forgetting to scale features, so rotations wrap around",
+    "Counting only qubits and ignoring state preparation depth",
+    "Trusting speedups that assume free data loading",
+    "Feeding every raw feature into a few noisy qubits"
+   ],
+   "best": [
+    "Reduce and scale features before encoding",
+    "Start with angle encoding on today's hardware",
+    "Report the encoding, qubits, depth and loading cost",
+    "Give the classical baseline the same reduced features"
+   ],
+   "take": "Encoding is part of the model and part of the cost. Angle encoding is shallow but uses one qubit per feature; amplitude encoding is compact but costly to load.",
+   "goals": [
+    "Explain why data encoding matters",
+    "Use basis, angle and amplitude encoding",
+    "Count qubits and depth for each one",
+    "Spot the data loading bottleneck"
+   ]
+  }
+ },
+ {
+  "lec": 15,
+  "section": 4,
+  "sectionTitle": "Quantum Machine Learning",
+  "title": "Quantum Kernels and Quantum SVMs",
+  "sub": "Feature maps that measure similarity between data points.",
+  "key": "CH15_quantum-kernels-and-quantum-svms",
+  "duration": "8:27",
+  "description": "What a kernel measures, how a quantum feature map turns into a quantum kernel, how a QSVC is trained, why bandwidth and cost matter, and a NumPy demo of a 2-qubit ZZ-style quantum kernel against a classical RBF kernel on synthetic data.",
+  "drive": {
+   "video": "1EWu_S-JJ0Zp1h7psxFwVmagdLOgGvcEM",
+   "pptx": "1etyLVZ23ihVo5DfUJvmcqWIEqCUcQcxX",
+   "folder": "14R6IVUkDKcfi95BFzzTWAGvNnvRcERaP"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Kernels measure similarity",
+     "text": "Support vector machines and other kernel methods never need the features themselves. They only need a kernel: one similarity number for every pair of data points. A good kernel makes the classes easy to separate.",
+     "panel": "The kernel trick",
+     "points": [
+      "Kernel: a similarity score for a pair of points",
+      "Kernel matrix: scores for every pair",
+      "The SVM trains on the matrix alone",
+      "RBF: similarity falls off with distance"
+     ]
+    },
+    {
+     "heading": "A quantum kernel",
+     "text": "Encode each point with a feature map circuit. The quantum kernel is the squared overlap of the two encoded states: 1 for identical points, near 0 for very different ones. Hardware estimates it with shots.",
+     "panel": "How it's measured",
+     "points": [
+      "Run the feature map for x",
+      "Then run the feature map for y in reverse",
+      "Kernel: the probability of reading all zeros",
+      "A classical SVM trains on the matrix"
+     ]
+    }
+   ],
+   "cardsTitle": "What makes a quantum kernel useful?",
+   "cards": [
+    [
+     "Hard to simulate",
+     "If a laptop can compute the kernel exactly, it can't give a quantum advantage."
+    ],
+    [
+     "Fits the data",
+     "The feature map must match the structure of the problem, not just be quantum."
+    ],
+    [
+     "Right bandwidth",
+     "Too wide a scale makes every pair look unrelated, so the model just memorises."
+    ],
+    [
+     "Affordable",
+     "Training needs one circuit per pair of points, each repeated for many shots."
+    ]
+   ],
+   "flowTitle": "The quantum SVM pipeline",
+   "flow": [
+    "Scale and reduce features",
+    "Pick a feature map and scale",
+    "Estimate the training kernel",
+    "Train a classical SVM",
+    "Kernel: test against train",
+    "Compare with RBF"
+   ],
+   "flowCaption": "Only the kernel entries come from the quantum computer. The SVM itself is ordinary classical code.",
+   "example": {
+    "heading": "A fraud team's experiment",
+    "question": "“Can a quantum kernel SVM catch fraud that our RBF SVM misses?”",
+    "steps": [
+     "Same features, split and SVM: swap only the kernel",
+     "Tune both on training data: map scale and RBF gamma",
+     "Count the cost: kernel circuits, shots and noise"
+    ],
+    "result": "Only a consistent win, across seeds and at a fair cost, counts as evidence."
+   },
+   "pitfalls": [
+    "Tuning the quantum kernel but leaving the RBF baseline untuned",
+    "Picking the scale or other settings using the test set",
+    "Ignoring shot noise in every kernel entry",
+    "Forgetting that the kernel cost grows with the data squared"
+   ],
+   "best": [
+    "Swap only the kernel; keep data, split and SVM fixed",
+    "Tune bandwidth and regularisation with cross-validation",
+    "Check the kernel matrix: symmetric, ones on the diagonal",
+    "Report circuits, shots, qubits and noise next to accuracy"
+   ],
+   "take": "A quantum kernel is the squared overlap of two encoded states. It needs the right bandwidth, a tuned classical rival, and an honest count of circuits and shots.",
+   "goals": [
+    "Explain what a kernel measures",
+    "Build a quantum kernel from a circuit",
+    "Train a classifier on a kernel matrix",
+    "Compare it with a classical RBF kernel"
+   ]
+  }
+ },
+ {
+  "lec": 16,
+  "section": 4,
+  "sectionTitle": "Quantum Machine Learning",
+  "title": "Variational Quantum Classifiers",
+  "sub": "Training a parameterized circuit with a classical optimizer.",
+  "key": "CH16_variational-quantum-classifiers",
+  "duration": "8:59",
+  "description": "How a variational quantum classifier works, the parameter-shift rule for exact gradients, the hybrid training loop, barren plateaus, shot noise and hardware noise, and a NumPy demo that trains a 2-qubit circuit on synthetic data and compares it with a classical baseline.",
+  "drive": {
+   "video": "1BOILdB-IzqzZ9SgpWOSq8-IdNR9vBxIR",
+   "pptx": "1d48OlQ-Cbb19X3QGtJbjBIS2paFr1EbQ",
+   "folder": "1sXKGgyYlk7NcAURbauPbse4FZkJae2hG"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "A circuit with trainable knobs",
+     "text": "A variational quantum classifier encodes the features, applies rotations whose angles are trainable parameters, entangles the qubits, and measures an expectation value as its output. A classical optimizer tunes the angles.",
+     "panel": "Four parts",
+     "points": [
+      "Encode the features, as in chapter 14",
+      "Trainable rotations plus entangling gates",
+      "Measure an expectation value as the output",
+      "A classical optimizer updates the angles"
+     ]
+    },
+    {
+     "heading": "Gradients with the parameter shift",
+     "text": "You can't backpropagate through a quantum device. For rotation gates, the parameter-shift rule gives the exact gradient from two extra runs: shift the angle by plus and minus π/2, and halve the difference.",
+     "panel": "What it costs",
+     "points": [
+      "Two extra circuits per parameter",
+      "Exact for rotation gates, not an approximation",
+      "Each run is estimated with shots, so it's noisy",
+      "Cost grows with parameters times data points"
+     ]
+    }
+   ],
+   "cardsTitle": "Why training is hard",
+   "cards": [
+    [
+     "Barren plateaus",
+     "In large random circuits, gradients can shrink towards zero as qubits grow."
+    ],
+    [
+     "Shot noise",
+     "Every output and gradient is an average of finite shots, so steps are noisy."
+    ],
+    [
+     "Hardware noise",
+     "Deeper circuits collect more gate and readout errors on real devices."
+    ],
+    [
+     "Generalisation",
+     "Small datasets and many angles can overfit, just like classical models."
+    ]
+   ],
+   "flowTitle": "The training loop",
+   "flow": [
+    "Encode a batch of data",
+    "Run the circuit",
+    "Read the outputs",
+    "Compute the loss",
+    "Shift-rule gradients",
+    "Update the angles"
+   ],
+   "flowCaption": "Repeat until the loss stops falling. PennyLane and Qiskit Machine Learning run this loop for you.",
+   "example": {
+    "heading": "A credit model prototype",
+    "question": "“Should our credit risk model be a variational quantum classifier?”",
+    "steps": [
+     "Start tiny: 4 features, 4 qubits, a shallow circuit",
+     "Train in a simulator, with shot noise switched on",
+     "Compare with tuned logistic regression and boosting"
+    ],
+    "result": "Treat it as a research prototype. Keep the proven classical model in production."
+   },
+   "pitfalls": [
+    "Deep, randomly initialised circuits that hit barren plateaus",
+    "Training on exact simulator values, then expecting hardware to match",
+    "Skipping a simple classical baseline that already solves the task",
+    "Ignoring how many circuit runs and shots training really needs"
+   ],
+   "best": [
+    "Keep circuits shallow; start with small angles",
+    "Simulate with shot noise before using hardware",
+    "Plot loss curves over several random seeds",
+    "Report parameters, depth, shots and total circuit runs"
+   ],
+   "take": "A VQC is a circuit with trainable angles. Parameter shift gives exact gradients at a cost of two runs per angle, and barren plateaus and noise make training hard.",
+   "goals": [
+    "Explain how a variational classifier works",
+    "Compute parameter-shift gradients",
+    "Train a small circuit with gradient descent",
+    "Name the main training challenges"
+   ]
+  }
+ },
+ {
+  "lec": 17,
+  "section": 5,
+  "sectionTitle": "Quantum in Fintech",
+  "title": "VQE, QAOA and Hybrid Optimization",
+  "sub": "Quantum-classical loops for hard problems, checked against classical answers.",
+  "key": "CH17_vqe-qaoa-and-hybrid-optimization",
+  "duration": "9:27",
+  "description": "How variational hybrid algorithms work: a parameterized circuit, a measured cost and a classical optimizer in a loop. VQE for energies, QAOA for combinatorial optimization, a QAOA Max-Cut demo checked against brute force, and a tiny VQE checked against exact math.",
+  "drive": {
+   "video": "1HglOEfwGGfWvSuJ7-_P678hnt9KesfrK",
+   "pptx": "1GkAUGkpP2tcVX56IIAc-5bPmnIEuTJ2r",
+   "folder": "1muVKv76-IJuvGSGKw2iXwpIXW_Z8_em7"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "The hybrid variational loop",
+     "text": "A variational algorithm uses a circuit with adjustable angles. The quantum computer runs it and measures a cost. A classical optimizer reads that cost and picks better angles. Repeat until the cost stops improving.",
+     "panel": "One turn of the loop",
+     "points": [
+      "Choose angles for a parameterized circuit",
+      "Run it many shots and estimate the cost",
+      "A classical optimizer proposes new angles",
+      "Stop when the cost stops improving"
+     ]
+    },
+    {
+     "heading": "VQE and QAOA: two loops, two jobs",
+     "text": "VQE searches for the lowest energy of a Hamiltonian, mostly for chemistry and materials. QAOA searches for good answers to yes or no optimization problems, like portfolio selection, scheduling and routing.",
+     "panel": "What each one needs",
+     "points": [
+      "VQE: a Hamiltonian and a trial circuit, the ansatz",
+      "QAOA: a cost function over bitstrings",
+      "QAOA layers: cost, then mixer, repeated p times",
+      "Both: a classical optimizer and lots of shots"
+     ]
+    }
+   ],
+   "cardsTitle": "Inside a QAOA circuit",
+   "cards": [
+    [
+     "Start",
+     "H on every qubit, so every possible answer starts with the same amplitude."
+    ],
+    [
+     "Cost layer",
+     "Each answer gets a phase set by its cost, scaled by the angle gamma."
+    ],
+    [
+     "Mixer layer",
+     "X rotations, scaled by the angle beta, let amplitude flow between answers so phases interfere."
+    ],
+    [
+     "Depth p and optimizer",
+     "Repeat both layers p times. A classical optimizer tunes the angles, then you sample many shots."
+    ]
+   ],
+   "flowTitle": "An honest optimization experiment",
+   "flow": [
+    "Define the problem and constraints",
+    "Solve it classically first",
+    "Prototype QAOA on a simulator",
+    "Record qubits, depth and shots",
+    "Compare quality and total cost"
+   ],
+   "flowCaption": "Same problem, same constraints, several random seeds. Report what didn't work, too.",
+   "example": {
+    "heading": "Should we try QAOA on our problem?",
+    "question": "“Should we use QAOA for our scheduling and portfolio problems?”",
+    "steps": [
+     "Write the problem as yes or no decisions with a cost",
+     "Solve small versions classically, exactly",
+     "Run QAOA at the same size and compare fairly"
+    ],
+    "result": "Today classical solvers usually win at real sizes. QAOA is a research experiment."
+   },
+   "pitfalls": [
+    "Comparing QAOA with random guessing instead of a strong classical solver",
+    "Forgetting the cost of the loop: every optimizer step needs many shots",
+    "Adding layers without checking that noise doesn't wipe out the gain",
+    "Reporting one lucky seed instead of several runs"
+   ],
+   "best": [
+    "Solve the same instance exactly or with a good heuristic first",
+    "Report approximation ratio, chance of the best answer and total shots",
+    "Start at depth p of 1 on a simulator, then add noise",
+    "Use the same constraints and several seeds for every method"
+   ],
+   "take": "VQE and QAOA are loops: a short quantum circuit measures a cost, a classical optimizer improves the angles. Always check the answer against a classical solver.",
+   "goals": [
+    "Explain the hybrid variational loop",
+    "Compare VQE and QAOA and their uses",
+    "Run QAOA on Max-Cut with a baseline",
+    "Train a tiny VQE and check it exactly"
+   ]
+  }
+ },
+ {
+  "lec": 18,
+  "section": 5,
+  "sectionTitle": "Quantum in Fintech",
+  "title": "Quantum Portfolio Optimization",
+  "sub": "Pick assets with a QUBO and QAOA, and compare them with a fair classical baseline.",
+  "key": "CH18_quantum-portfolio-optimization",
+  "duration": "9:18",
+  "description": "Asset selection as yes or no decisions, the QUBO form with a budget penalty, and a QAOA experiment on synthetic market data compared with brute force, a greedy rule and random sampling.",
+  "drive": {
+   "video": "1QHxKD5ZNBGO7-7_jYOrv_ZSIU83sg7lz",
+   "pptx": "17qYVFZJkBbkMS24pJJXaBqAqC4LIJ_-Q",
+   "folder": "1Snq6T3g6C-IB4Xyhn4qAuFvKL24MaJ90"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Portfolio selection as yes or no",
+     "text": "Classic portfolio theory balances expected return against risk. In the simplest selection problem, each asset is a yes or no decision: hold it or not. That makes one bit, and one qubit, per asset.",
+     "panel": "The ingredients",
+     "points": [
+      "Expected return of each asset",
+      "A covariance matrix: how assets move together",
+      "A budget: hold exactly K assets",
+      "A risk aversion setting that balances the two"
+     ]
+    },
+    {
+     "heading": "QUBO: the common language",
+     "text": "A QUBO is a quadratic unconstrained binary optimization: an energy made of single bits and pairs of bits, to be minimized. Rules like the budget are added as penalty terms.",
+     "panel": "Who can solve a QUBO",
+     "points": [
+      "Classical exact solvers and heuristics",
+      "QAOA on a gate-based quantum computer",
+      "Quantum annealers, which take QUBOs directly",
+      "So the same problem file fits every method"
+     ]
+    }
+   ],
+   "cardsTitle": "The four terms of our energy",
+   "cards": [
+    [
+     "Return",
+     "Subtract each chosen asset's expected return, so higher return means lower energy."
+    ],
+    [
+     "Risk",
+     "Add risk aversion times x Σ x, the covariance of the chosen assets."
+    ],
+    [
+     "Budget penalty",
+     "Add a penalty times the squared gap between assets chosen and K."
+    ],
+    [
+     "Penalty size",
+     "Too small and invalid portfolios win. Too big and it can swamp the signal."
+    ]
+   ],
+   "flowTitle": "From market data to a decision",
+   "flow": [
+    "Estimate returns and covariance",
+    "Build the QUBO with a penalty",
+    "Solve it classically first",
+    "Run QAOA and sample shots",
+    "Compare, then backtest"
+   ],
+   "flowCaption": "The inputs are estimates. Better forecasts usually matter more than a better solver.",
+   "example": {
+    "heading": "A question from the investment team",
+    "question": "“Can quantum pick a better portfolio for our 500 stock fund?”",
+    "steps": [
+     "500 assets means 500 qubits and deep, noisy circuits",
+     "Classical solvers already handle this size well",
+     "Research today: small subproblems with a fair baseline"
+    ],
+    "result": "Not today. Portfolio QAOA is research with no proven advantage at real scale."
+   },
+   "pitfalls": [
+    "Presenting synthetic or in-sample results as if they were real performance",
+    "Picking a penalty that lets invalid portfolios win, or drowns the signal",
+    "Comparing QAOA only with random guessing, not with a real solver",
+    "Ignoring that return and risk estimates are noisy inputs"
+   ],
+   "best": [
+    "Check the QUBO's best answer with brute force on small cases",
+    "Report valid share, chance of the best answer, qubits, depth and shots",
+    "Keep the same assets, budget and data for every method",
+    "Say clearly: synthetic data, simulator, no proven advantage"
+   ],
+   "take": "A portfolio choice becomes a QUBO: return, risk and a budget penalty. QAOA can shift the odds toward good portfolios, but classical solvers still win today.",
+   "goals": [
+    "Turn asset selection into a QUBO",
+    "Add a budget rule with a penalty",
+    "Compare QAOA with fair baselines",
+    "Report portfolio results honestly"
+   ]
+  }
+ },
+ {
+  "lec": 19,
+  "section": 5,
+  "sectionTitle": "Quantum in Fintech",
+  "title": "Quantum Risk: Amplitude Estimation and Monte Carlo",
+  "sub": "Pricing and value at risk with fewer samples, in theory, and what it would cost.",
+  "key": "CH19_quantum-risk-amplitude-estimation-and-monte-carlo",
+  "duration": "9:19",
+  "description": "Classical Monte Carlo for option pricing and value at risk, how amplitude estimation could reach the same accuracy with fewer samples in theory, an exact NumPy comparison of the error scaling on synthetic data, and the real costs: data loading, deep circuits and error correction.",
+  "drive": {
+   "video": "1EtnkzfewDOH2ueks39KvkMLCuJefkMZU",
+   "pptx": "1BHE0VcLg8MjZup9xddMVOQh8KO44O5hB",
+   "folder": "1ckyTMzxccDoe5anhLrLy1xY0lH_-tZCC"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Monte Carlo: finance's workhorse",
+     "text": "Monte Carlo simulates many random market scenarios and averages the result. It's simple and flexible, but slow to converge: the error shrinks like one over the square root of the samples.",
+     "panel": "Where banks use it",
+     "points": [
+      "Pricing options and other derivatives",
+      "Value at risk: the loss you won't exceed 95% of days",
+      "Stress tests and counterparty risk",
+      "Error ~ 1/√N: 100× samples for 10× accuracy"
+     ]
+    },
+    {
+     "heading": "Amplitude estimation, in theory",
+     "text": "Amplitude estimation stores the answer, a probability or an average, in a qubit's amplitude. Grover-style repeats plus phase estimation read it out with error shrinking like one over the number of calls.",
+     "panel": "The idea in four steps",
+     "points": [
+      "Load the scenario distribution into qubits",
+      "Encode the payoff or loss into one qubit's amplitude",
+      "Repeat a Grover-style step, then phase estimation",
+      "Error ~ 1/N calls instead of 1/√N samples"
+     ]
+    }
+   ],
+   "cardsTitle": "The catch: what it really costs",
+   "cards": [
+    [
+     "Loading the data",
+     "Preparing the scenario distribution in qubits can cost enough to cancel the gain."
+    ],
+    [
+     "Deep circuits",
+     "Many Grover repeats make long circuits that today's noisy hardware can't run."
+    ],
+    [
+     "Error correction",
+     "Published estimates need many error-corrected qubits, far beyond today's machines."
+    ],
+    [
+     "Strong classical rivals",
+     "Variance reduction, quasi Monte Carlo and GPUs keep improving the baseline."
+    ]
+   ],
+   "flowTitle": "A quantum Monte Carlo pipeline",
+   "flow": [
+    "Model the scenario distribution",
+    "Load it into qubits",
+    "Encode payoff or loss",
+    "Run amplitude estimation",
+    "Read out price or risk"
+   ],
+   "flowCaption": "Each step costs qubits and depth. Count all of them, not just the sampling step.",
+   "example": {
+    "heading": "A question from the risk team",
+    "question": "“Could amplitude estimation make our overnight VaR run faster?”",
+    "steps": [
+     "Count today's samples, run time and accuracy target",
+     "Estimate the qubits, depth and calls a quantum version needs",
+     "Compare with GPUs and variance reduction"
+    ],
+    "result": "Promising theory. Useful scale needs fault-tolerant hardware that isn't available yet."
+   },
+   "pitfalls": [
+    "Counting only the sampling step and ignoring the cost of loading data",
+    "Quoting the ideal, noise-free speedup as if today's hardware delivers it",
+    "Comparing with plain Monte Carlo instead of a tuned classical method",
+    "Forgetting that model and data errors are often bigger than sampling error"
+   ],
+   "best": [
+    "Check every estimator against a known exact answer first",
+    "Report error versus samples or calls, not one lucky run",
+    "Count qubits, depth and calls for loading, payoff and estimation",
+    "Label results: synthetic data, ideal simulation, no proven advantage"
+   ],
+   "take": "Monte Carlo error falls like 1/√N. Ideal amplitude estimation falls like 1/N, a proven quadratic speedup in theory, but data loading and fault tolerance stand in the way.",
+   "goals": [
+    "Price an option with Monte Carlo",
+    "Estimate value at risk by simulation",
+    "Explain amplitude estimation's promise",
+    "Weigh the real costs and caveats"
+   ]
+  }
+ },
+ {
+  "lec": 20,
+  "section": 5,
+  "sectionTitle": "Quantum in Fintech",
+  "title": "QML for Fraud, Credit Risk and Your Roadmap",
+  "sub": "A fintech QML benchmark done honestly, then your next steps in quantum.",
+  "key": "CH20_qml-for-fraud-credit-risk-and-your-roadmap",
+  "duration": "9:14",
+  "description": "Fraud and credit risk as rare-event classification, why accuracy misleads, a fair benchmark of a quantum-kernel classifier against classical baselines on synthetic transactions, how to report QML results honestly, and a practical roadmap for what to learn and build next.",
+  "drive": {
+   "video": "1UgEUq2swO6TIeDGDrraMvnzeJQv89xVG",
+   "pptx": "1mMJdf6kh6H_XEEmMt_ezJaQjT6bCBh4t",
+   "folder": "199V7-HsFt0J62ZF5WovfgDlBdigu7J7j"
+  },
+  "notes": {
+   "ideas": [
+    {
+     "heading": "Fraud and credit: rare events",
+     "text": "Fraud detection and credit risk are classification problems where the important class is rare. A model that always says legit can score 94% accuracy and catch nothing, so we measure precision and recall.",
+     "panel": "Metrics that matter",
+     "points": [
+      "Precision: of the flagged cases, how many are fraud",
+      "Recall: of the real frauds, how many we caught",
+      "F1: one number that balances the two",
+      "Fix the split and scaling before training: no leakage"
+     ]
+    },
+    {
+     "heading": "Where QML fits in this pipeline",
+     "text": "A quantum kernel replaces one piece: the similarity between two transactions. Everything else, the data, split, weights and metrics, stays the same, so the comparison is fair.",
+     "panel": "What to keep in mind",
+     "points": [
+      "Few qubits means a small, reduced feature set",
+      "Simple feature maps can be computed classically",
+      "Every kernel entry costs many shots on hardware",
+      "Advantage is a hypothesis to test, not assume"
+     ]
+    }
+   ],
+   "cardsTitle": "A fair fintech benchmark",
+   "cards": [
+    [
+     "Same data and split",
+     "Public or synthetic data, one train and test split, the same features for every model."
+    ],
+    [
+     "Strong baselines",
+     "Logistic regression, an RBF kernel SVM, tree models. Not a weak straw man."
+    ],
+    [
+     "The right metrics",
+     "Precision, recall, F1 and false positives, over several random seeds."
+    ],
+    [
+     "The full cost",
+     "Qubits, depth, shots, runtime and data loading, written next to the scores."
+    ]
+   ],
+   "flowTitle": "Your roadmap from here",
+   "flow": [
+    "Pick one SDK: Qiskit or PennyLane",
+    "Reproduce one official demo",
+    "Build a project with a classical baseline",
+    "Record qubits, depth, shots, seeds",
+    "Share a clean notebook and write-up"
+   ],
+   "flowCaption": "Small, reproducible projects. Report negative results too. They count as evidence.",
+   "example": {
+    "heading": "A question from the fraud team",
+    "question": "“Should we put a quantum fraud model into production?”",
+    "steps": [
+     "Run a leakage-safe benchmark with strong baselines",
+     "Compare precision, recall, cost and stability",
+     "Decide on evidence, and keep the research going"
+    ],
+    "result": "Not for production today. Keep it as a research benchmark on public or synthetic data."
+   },
+   "pitfalls": [
+    "Reporting accuracy on imbalanced data",
+    "Scaling or tuning with test data: leakage that inflates scores",
+    "Calling a tiny difference on one seed a quantum advantage",
+    "Using private customer data in public notebooks or tools"
+   ],
+   "best": [
+    "Start with classical baselines, then test QML on a reduced feature set",
+    "Report precision, recall, F1 and false positives over several seeds",
+    "Write down qubits, depth, shots, runtime and simulator or hardware",
+    "Document limitations and negative results, and share the code"
+   ],
+   "take": "In fintech QML, the benchmark is the product: same data, strong baselines, the right metrics, the full cost. Advantage is a hypothesis to test.",
+   "goals": [
+    "Measure fraud models beyond accuracy",
+    "Run a fair quantum kernel benchmark",
+    "Report QML results honestly",
+    "Plan your next quantum steps"
+   ]
+  }
+ }
+]
